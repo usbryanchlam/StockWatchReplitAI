@@ -18,7 +18,19 @@ def create_app():
     CORS(app, origins=['http://localhost:5000', 'https://*.replit.dev'], supports_credentials=True)
     
     db.init_app(app)
-    JWTManager(app)
+    jwt = JWTManager(app)
+    
+    @jwt.invalid_token_loader
+    def invalid_token_callback(error):
+        return {'error': 'Invalid token', 'message': str(error)}, 422
+    
+    @jwt.unauthorized_loader
+    def unauthorized_callback(error):
+        return {'error': 'Missing Authorization Header', 'message': str(error)}, 401
+    
+    @jwt.expired_token_loader
+    def expired_token_callback(jwt_header, jwt_payload):
+        return {'error': 'Token has expired'}, 401
     
     if app.config['FINNHUB_API_KEY']:
         finnhub_service.initialize(app.config['FINNHUB_API_KEY'])

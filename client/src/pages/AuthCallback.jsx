@@ -11,23 +11,37 @@ const AuthCallback = () => {
   useEffect(() => {
     const code = searchParams.get('code');
     
-    if (code) {
+    if (!code) {
+      navigate('/');
+      return;
+    }
+    
+    let isCancelled = false;
+    
+    const handleCallback = async () => {
       const redirectUri = `${window.location.origin}/auth/callback`;
       
-      authAPI.googleCallback(code, redirectUri)
-        .then(response => {
+      try {
+        const response = await authAPI.googleCallback(code, redirectUri);
+        if (!isCancelled && response.data) {
           login(response.data.access_token, response.data.user);
           navigate('/dashboard');
-        })
-        .catch(error => {
+        }
+      } catch (error) {
+        if (!isCancelled) {
           console.error('Callback error:', error);
           alert('Authentication failed. Please try again.');
           navigate('/');
-        });
-    } else {
-      navigate('/');
-    }
-  }, [searchParams, login, navigate]);
+        }
+      }
+    };
+    
+    handleCallback();
+    
+    return () => {
+      isCancelled = true;
+    };
+  }, []);
 
   return (
     <div className="min-h-screen flex items-center justify-center">

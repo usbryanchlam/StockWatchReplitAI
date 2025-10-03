@@ -12,7 +12,10 @@ const api = axios.create({
 api.interceptors.request.use((config) => {
   const token = localStorage.getItem('access_token');
   if (token) {
+    console.log('Sending request with token:', token.substring(0, 20) + '...');
     config.headers.Authorization = `Bearer ${token}`;
+  } else {
+    console.log('No token found in localStorage');
   }
   return config;
 });

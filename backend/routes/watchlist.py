@@ -8,7 +8,7 @@ watchlist_bp = Blueprint('watchlist', __name__)
 @watchlist_bp.route('', methods=['GET'])
 @jwt_required()
 def get_watchlist():
-    user_id = get_jwt_identity()
+    user_id = int(get_jwt_identity())
     watchlist_items = Watchlist.query.filter_by(user_id=user_id).all()
     
     items_with_quotes = []
@@ -36,7 +36,7 @@ def get_watchlist():
 @watchlist_bp.route('', methods=['POST'])
 @jwt_required()
 def add_to_watchlist():
-    user_id = get_jwt_identity()
+    user_id = int(get_jwt_identity())
     data = request.json
     
     symbol = data.get('symbol', '').upper()
@@ -67,7 +67,7 @@ def add_to_watchlist():
 @watchlist_bp.route('/<int:item_id>', methods=['DELETE'])
 @jwt_required()
 def remove_from_watchlist(item_id):
-    user_id = get_jwt_identity()
+    user_id = int(get_jwt_identity())
     
     item = Watchlist.query.filter_by(id=item_id, user_id=user_id).first()
     if not item:

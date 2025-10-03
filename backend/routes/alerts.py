@@ -7,7 +7,7 @@ alerts_bp = Blueprint('alerts', __name__)
 @alerts_bp.route('', methods=['GET'])
 @jwt_required()
 def get_alerts():
-    user_id = get_jwt_identity()
+    user_id = int(get_jwt_identity())
     alerts = Alert.query.filter_by(user_id=user_id, is_active=True).all()
     
     return jsonify({
@@ -23,7 +23,7 @@ def get_alerts():
 @alerts_bp.route('', methods=['POST'])
 @jwt_required()
 def create_alert():
-    user_id = get_jwt_identity()
+    user_id = int(get_jwt_identity())
     data = request.json
     
     symbol = data.get('symbol', '').upper()
@@ -61,7 +61,7 @@ def create_alert():
 @alerts_bp.route('/<int:alert_id>', methods=['DELETE'])
 @jwt_required()
 def delete_alert(alert_id):
-    user_id = get_jwt_identity()
+    user_id = int(get_jwt_identity())
     
     alert = Alert.query.filter_by(id=alert_id, user_id=user_id).first()
     if not alert:

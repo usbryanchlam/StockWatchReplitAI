@@ -22,8 +22,6 @@ def create_app():
     
     @jwt.invalid_token_loader
     def invalid_token_callback(error):
-        print(f"JWT Invalid Token Error: {error}")
-        print(f"Error type: {type(error)}")
         return {'error': 'Invalid token', 'message': str(error)}, 422
     
     @jwt.unauthorized_loader

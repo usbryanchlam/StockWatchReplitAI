@@ -44,5 +44,11 @@ A comprehensive stock tracking web application with React frontend and Flask bac
 │       └── styles/      # CSS files
 ```
 
+## Email Integration Notes
+- User dismissed SendGrid integration
+- Will implement email notifications using SMTP or alternative email API
+- Credentials will be stored as secrets
+
 ## Recent Changes
-- 2025-10-03: Initial project setup
+- 2025-10-03: Initial project setup with Python and Node.js dependencies
+- 2025-10-03: Google OAuth2 blueprint viewed, will adapt for JWT authentication

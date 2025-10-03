@@ -73,4 +73,6 @@ A comprehensive stock tracking web application with React frontend and Flask bac
 - 2025-10-03: Implemented complete backend with Flask, JWT auth, and API endpoints
 - 2025-10-03: Created React frontend with custom Tailwind CSS v4 styling
 - 2025-10-03: Integrated Google OAuth2, Finnhub API, and email notifications
-- 2025-10-03: Configured workflows and tested application successfully
+- 2025-10-03: Fixed JWT authentication (user ID must be string in token, convert to int when retrieving)
+- 2025-10-03: Implemented real-time watchlist updates using callback pattern from Dashboard to StockSearch
+- 2025-10-03: Application fully functional with working authentication and real-time data updates

@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { stocksAPI, watchlistAPI } from '../services/api';
 
-const StockSearch = () => {
+const StockSearch = ({ onStockAdded }) => {
   const [query, setQuery] = useState('');
   const [results, setResults] = useState([]);
   const [loading, setLoading] = useState(false);
@@ -29,6 +29,9 @@ const StockSearch = () => {
       alert(`${symbol} added to watchlist`);
       setResults([]);
       setQuery('');
+      if (onStockAdded) {
+        onStockAdded();
+      }
     } catch (error) {
       console.error('Add to watchlist error:', error);
       alert(error.response?.data?.error || 'Failed to add to watchlist');

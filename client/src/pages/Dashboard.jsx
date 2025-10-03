@@ -9,6 +9,11 @@ import Alerts from '../components/Alerts';
 const Dashboard = () => {
   const { user } = useAuth();
   const [activeTab, setActiveTab] = useState('watchlist');
+  const [refreshTrigger, setRefreshTrigger] = useState(0);
+
+  const handleStockAdded = () => {
+    setRefreshTrigger(prev => prev + 1);
+  };
 
   return (
     <div className="min-h-screen bg-background">
@@ -22,7 +27,7 @@ const Dashboard = () => {
           <p className="text-gray-600">Track your stocks and manage alerts</p>
         </div>
 
-        <StockSearch />
+        <StockSearch onStockAdded={handleStockAdded} />
 
         <div className="mt-8">
           <div className="border-b border-gray-200 mb-6">
@@ -50,7 +55,7 @@ const Dashboard = () => {
             </div>
           </div>
 
-          {activeTab === 'watchlist' ? <Watchlist /> : <Alerts />}
+          {activeTab === 'watchlist' ? <Watchlist key={refreshTrigger} /> : <Alerts />}
         </div>
       </main>
     </div>

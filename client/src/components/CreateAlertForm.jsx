@@ -1,0 +1,83 @@
+import React, { useState } from 'react';
+import { alertsAPI } from '../services/api';
+
+const CreateAlertForm = ({ onAlertCreated }) => {
+  const [symbol, setSymbol] = useState('');
+  const [targetPrice, setTargetPrice] = useState('');
+  const [condition, setCondition] = useState('above');
+  const [loading, setLoading] = useState(false);
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    
+    if (!symbol.trim() || !targetPrice) {
+      alert('Please fill in all fields');
+      return;
+    }
+
+    setLoading(true);
+    try {
+      await alertsAPI.createAlert(symbol.toUpperCase(), parseFloat(targetPrice), condition);
+      setSymbol('');
+      setTargetPrice('');
+      setCondition('above');
+      onAlertCreated();
+    } catch (error) {
+      console.error('Create alert error:', error);
+      alert(error.response?.data?.error || 'Failed to create alert');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return (
+    <div className="card">
+      <h3 className="font-serif text-xl font-semibold mb-4">Create Price Alert</h3>
+      
+      <form onSubmit={handleSubmit} className="space-y-4">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-1">Stock Symbol</label>
+            <input
+              type="text"
+              value={symbol}
+              onChange={(e) => setSymbol(e.target.value)}
+              placeholder="AAPL"
+              className="input"
+            />
+          </div>
+
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-1">Condition</label>
+            <select
+              value={condition}
+              onChange={(e) => setCondition(e.target.value)}
+              className="input"
+            >
+              <option value="above">Goes Above</option>
+              <option value="below">Goes Below</option>
+            </select>
+          </div>
+
+          <div>
+            <label className="block text-sm font-medium text-gray-700 mb-1">Target Price</label>
+            <input
+              type="number"
+              step="0.01"
+              value={targetPrice}
+              onChange={(e) => setTargetPrice(e.target.value)}
+              placeholder="150.00"
+              className="input"
+            />
+          </div>
+        </div>
+
+        <button type="submit" className="btn btn-primary" disabled={loading}>
+          {loading ? 'Creating...' : 'Create Alert'}
+        </button>
+      </form>
+    </div>
+  );
+};
+
+export default CreateAlertForm;

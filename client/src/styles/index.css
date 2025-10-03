@@ -1,0 +1,77 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: hsl(165.65, 26.44%, 65.88%);
+  --color-secondary: hsl(0, 0%, 8.24%);
+  --color-background: hsl(70.91, 21.57%, 90%);
+  --color-accent: hsl(292.13, 48.03%, 75.1%);
+  --color-success: hsl(147.1429, 78.5047%, 41.9608%);
+  --color-warning: hsl(341.4894, 75.2000%, 50.9804%);
+  
+  --font-family-sans: 'Inter', sans-serif;
+  --font-family-mono: 'IBM Plex Mono', monospace;
+  --font-family-serif: 'Source Serif Pro', serif;
+  
+  --radius-card: 0.875rem;
+}
+
+body {
+  background-color: var(--color-background);
+  font-family: var(--font-family-sans);
+  color: var(--color-secondary);
+}
+
+.btn {
+  padding: 0.5rem 1rem;
+  border-radius: 0.5rem;
+  font-weight: 500;
+  transition: all 0.2s;
+}
+
+.btn-primary {
+  background-color: var(--color-primary);
+  color: white;
+}
+
+.btn-primary:hover {
+  opacity: 0.9;
+}
+
+.btn-secondary {
+  background-color: var(--color-secondary);
+  color: white;
+}
+
+.btn-secondary:hover {
+  opacity: 0.9;
+}
+
+.btn-outline {
+  border: 2px solid var(--color-primary);
+  color: var(--color-primary);
+}
+
+.btn-outline:hover {
+  background-color: var(--color-primary);
+  color: white;
+}
+
+.card {
+  background-color: white;
+  border-radius: var(--radius-card);
+  box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1);
+  padding: 1.5rem;
+}
+
+.input {
+  width: 100%;
+  padding: 0.5rem 1rem;
+  border: 1px solid #d1d5db;
+  border-radius: 0.5rem;
+}
+
+.input:focus {
+  outline: none;
+  ring: 2px;
+  ring-color: var(--color-primary);
+}

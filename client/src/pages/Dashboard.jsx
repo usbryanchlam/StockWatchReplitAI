@@ -1,0 +1,60 @@
+import React, { useState } from 'react';
+import { useAuth } from '../context/AuthContext';
+import { useNavigate } from 'react-router-dom';
+import Header from '../components/Header';
+import StockSearch from '../components/StockSearch';
+import Watchlist from '../components/Watchlist';
+import Alerts from '../components/Alerts';
+
+const Dashboard = () => {
+  const { user } = useAuth();
+  const [activeTab, setActiveTab] = useState('watchlist');
+
+  return (
+    <div className="min-h-screen bg-background">
+      <Header />
+      
+      <main className="max-w-7xl mx-auto px-4 py-8">
+        <div className="mb-8">
+          <h2 className="font-serif text-3xl font-bold text-secondary mb-2">
+            Welcome back, {user?.name}
+          </h2>
+          <p className="text-gray-600">Track your stocks and manage alerts</p>
+        </div>
+
+        <StockSearch />
+
+        <div className="mt-8">
+          <div className="border-b border-gray-200 mb-6">
+            <div className="flex space-x-8">
+              <button
+                onClick={() => setActiveTab('watchlist')}
+                className={`pb-4 px-1 border-b-2 font-medium transition-colors ${
+                  activeTab === 'watchlist'
+                    ? 'border-primary text-primary'
+                    : 'border-transparent text-gray-500 hover:text-gray-700'
+                }`}
+              >
+                Watchlist
+              </button>
+              <button
+                onClick={() => setActiveTab('alerts')}
+                className={`pb-4 px-1 border-b-2 font-medium transition-colors ${
+                  activeTab === 'alerts'
+                    ? 'border-primary text-primary'
+                    : 'border-transparent text-gray-500 hover:text-gray-700'
+                }`}
+              >
+                Price Alerts
+              </button>
+            </div>
+          </div>
+
+          {activeTab === 'watchlist' ? <Watchlist /> : <Alerts />}
+        </div>
+      </main>
+    </div>
+  );
+};
+
+export default Dashboard;

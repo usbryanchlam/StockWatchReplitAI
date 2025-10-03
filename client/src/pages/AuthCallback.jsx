@@ -24,8 +24,6 @@ const AuthCallback = () => {
       try {
         const response = await authAPI.googleCallback(code, redirectUri);
         if (!isCancelled && response.data) {
-          console.log('Auth response:', response.data);
-          console.log('Token:', response.data.access_token ? 'present' : 'missing');
           login(response.data.access_token, response.data.user);
           navigate('/dashboard');
         }

@@ -8,13 +8,8 @@ watchlist_bp = Blueprint('watchlist', __name__)
 @watchlist_bp.route('', methods=['GET'])
 @jwt_required()
 def get_watchlist():
-    try:
-        user_id = get_jwt_identity()
-        print(f"Watchlist request from user_id: {user_id}")
-        watchlist_items = Watchlist.query.filter_by(user_id=user_id).all()
-    except Exception as e:
-        print(f"Error in get_watchlist: {str(e)}")
-        raise
+    user_id = get_jwt_identity()
+    watchlist_items = Watchlist.query.filter_by(user_id=user_id).all()
     
     items_with_quotes = []
     for item in watchlist_items:

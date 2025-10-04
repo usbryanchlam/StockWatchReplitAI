@@ -35,9 +35,9 @@ const Login = () => {
           style={{
             width: '100%',
             height: '48px',
-            backgroundColor: '#4285f4',
-            color: 'white',
-            border: 'none',
+            backgroundColor: 'white',
+            color: '#3c4043',
+            border: '1px solid #dadce0',
             borderRadius: '4px',
             fontSize: '16px',
             fontWeight: '500',
@@ -47,16 +47,18 @@ const Login = () => {
             justifyContent: 'center',
             gap: '12px',
             cursor: 'pointer',
-            boxShadow: '0 2px 4px 0 rgba(0,0,0,.25)',
-            transition: 'background-color 0.3s, box-shadow 0.3s'
+            boxShadow: '0 1px 2px 0 rgba(60,64,67,.30), 0 1px 3px 1px rgba(60,64,67,.15)',
+            transition: 'background-color 0.3s, box-shadow 0.3s, border-color 0.3s'
           }}
           onMouseOver={(e) => {
-            e.currentTarget.style.backgroundColor = '#357ae8';
-            e.currentTarget.style.boxShadow = '0 0 3px 3px rgba(66,133,244,.3)';
+            e.currentTarget.style.backgroundColor = '#f8f9fa';
+            e.currentTarget.style.boxShadow = '0 1px 3px 0 rgba(60,64,67,.30), 0 4px 8px 3px rgba(60,64,67,.15)';
+            e.currentTarget.style.borderColor = '#d2e3fc';
           }}
           onMouseOut={(e) => {
-            e.currentTarget.style.backgroundColor = '#4285f4';
-            e.currentTarget.style.boxShadow = '0 2px 4px 0 rgba(0,0,0,.25)';
+            e.currentTarget.style.backgroundColor = 'white';
+            e.currentTarget.style.boxShadow = '0 1px 2px 0 rgba(60,64,67,.30), 0 1px 3px 1px rgba(60,64,67,.15)';
+            e.currentTarget.style.borderColor = '#dadce0';
           }}
         >
           <svg width="18" height="18" xmlns="http://www.w3.org/2000/svg">

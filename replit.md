@@ -17,14 +17,14 @@ A comprehensive stock tracking web application with React frontend and Flask bac
 3. Stock search and watchlist management with real-time price data
 4. Price alert system with email notifications
 5. Responsive dashboard with key stock metrics
-6. Modern dark mode UI with sage green accents
+6. Modern dark mode UI with blue accents
 
 ## Design System (Dark Mode)
-- **Primary Color**: hsl(165, 30%, 75%) - Lighter Sage Green (for dark mode contrast)
+- **Primary Color**: hsl(210, 70%, 70%) - Light Blue (for dark mode contrast)
 - **Secondary Color**: hsl(0, 0%, 95%) - Soft White
 - **Background**: hsl(210, 11%, 12%) - Deep Charcoal
 - **Card Background**: hsl(210, 10%, 16%) - Darker Slate
-- **Accent**: hsl(292, 45%, 70%) - Soft Lavender
+- **Accent**: hsl(200, 60%, 65%) - Sky Blue
 - **Success**: hsl(147, 70%, 50%) - Bright Green
 - **Warning**: hsl(341, 75%, 55%) - Coral
 - **Border**: hsl(210, 10%, 25%) - Subtle Dark Border
@@ -88,3 +88,5 @@ A comprehensive stock tracking web application with React frontend and Flask bac
 - 2025-10-04: Added "Set Alert" button to watchlist stock cards for one-click alert creation
 - 2025-10-04: Enhanced Create Alert form with smart stock symbol input showing watchlist suggestions and search autocomplete
 - 2025-10-04: Updated "Sign in with Google" button to follow Google's official branding guidelines with proper logo, colors, and styling
+- 2025-10-04: Fixed header responsive layout - email hidden on small/medium screens to prevent overlap
+- 2025-10-04: Changed color theme from sage green to blue (primary: hsl(210, 70%, 70%), accent: hsl(200, 60%, 65%))

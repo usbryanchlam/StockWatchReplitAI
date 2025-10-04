@@ -28,13 +28,13 @@ const Login = () => {
     <div className="min-h-screen flex items-center justify-center bg-background">
       <div className="card max-w-md w-full text-center">
         <h1 className="font-serif text-4xl font-bold text-secondary mb-2">Stock Tracker</h1>
-        <p className="text-gray-600 mb-8">Monitor stocks, manage watchlists, and get price alerts</p>
+        <p className="mb-8" style={{ color: 'var(--color-text-muted)' }}>Monitor stocks, manage watchlists, and get price alerts</p>
         
         <button onClick={handleGoogleLogin} className="btn btn-primary w-full text-lg">
           Sign in with Google
         </button>
         
-        <div className="mt-8 text-sm text-gray-500">
+        <div className="mt-8 text-sm" style={{ color: 'var(--color-text-muted)' }}>
           <p>Track your favorite stocks and receive alerts when they hit your target prices</p>
         </div>
       </div>

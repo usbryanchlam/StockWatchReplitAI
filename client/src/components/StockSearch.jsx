@@ -56,12 +56,12 @@ const StockSearch = ({ onStockAdded }) => {
       </form>
 
       {results.length > 0 && (
-        <div className="mt-4 border border-gray-200 rounded-lg divide-y">
+        <div className="mt-4 border rounded-lg divide-y" style={{ borderColor: 'var(--color-border)' }}>
           {results.map((stock) => (
-            <div key={stock.symbol} className="p-3 hover:bg-gray-50 flex justify-between items-center">
+            <div key={stock.symbol} className="p-3 hover:opacity-90 flex justify-between items-center" style={{ borderColor: 'var(--color-border)' }}>
               <div>
                 <span className="font-mono font-semibold text-secondary">{stock.symbol}</span>
-                <span className="ml-3 text-gray-600">{stock.description}</span>
+                <span className="ml-3" style={{ color: 'var(--color-text-muted)' }}>{stock.description}</span>
               </div>
               <button
                 onClick={() => handleAddToWatchlist(stock.symbol, stock.description)}

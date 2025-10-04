@@ -37,7 +37,7 @@ const CreateAlertForm = ({ onAlertCreated }) => {
       <form onSubmit={handleSubmit} className="space-y-4">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Stock Symbol</label>
+            <label className="block text-sm font-medium mb-1" style={{ color: 'var(--color-text-muted)' }}>Stock Symbol</label>
             <input
               type="text"
               value={symbol}
@@ -48,7 +48,7 @@ const CreateAlertForm = ({ onAlertCreated }) => {
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Condition</label>
+            <label className="block text-sm font-medium mb-1" style={{ color: 'var(--color-text-muted)' }}>Condition</label>
             <select
               value={condition}
               onChange={(e) => setCondition(e.target.value)}
@@ -60,7 +60,7 @@ const CreateAlertForm = ({ onAlertCreated }) => {
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Target Price</label>
+            <label className="block text-sm font-medium mb-1" style={{ color: 'var(--color-text-muted)' }}>Target Price</label>
             <input
               type="number"
               step="0.01"

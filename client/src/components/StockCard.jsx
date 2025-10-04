@@ -9,13 +9,13 @@ const StockCard = ({ item, onRemove }) => {
         <div className="flex justify-between items-start mb-4">
           <div>
             <h3 className="font-mono font-bold text-lg">{symbol}</h3>
-            <p className="text-sm text-gray-500">{company_name}</p>
+            <p className="text-sm" style={{ color: 'var(--color-text-muted)' }}>{company_name}</p>
           </div>
-          <button onClick={onRemove} className="text-warning hover:text-red-700">
+          <button onClick={onRemove} className="text-warning hover:opacity-80">
             ✕
           </button>
         </div>
-        <p className="text-sm text-gray-500">No data available</p>
+        <p className="text-sm" style={{ color: 'var(--color-text-muted)' }}>No data available</p>
       </div>
     );
   }
@@ -31,25 +31,25 @@ const StockCard = ({ item, onRemove }) => {
       <div className="flex justify-between items-start mb-4">
         <div>
           <h3 className="font-mono font-bold text-lg">{symbol}</h3>
-          <p className="text-sm text-gray-500">{company_name}</p>
+          <p className="text-sm" style={{ color: 'var(--color-text-muted)' }}>{company_name}</p>
         </div>
-        <button onClick={onRemove} className="text-warning hover:text-red-700">
+        <button onClick={onRemove} className="text-warning hover:opacity-80">
           ✕
         </button>
       </div>
 
       <div className="space-y-2">
         <div className="flex justify-between items-end">
-          <span className="text-sm text-gray-600">Current Price</span>
+          <span className="text-sm" style={{ color: 'var(--color-text-muted)' }}>Current Price</span>
           <span className="font-mono text-2xl font-bold">${currentPrice?.toFixed(2)}</span>
         </div>
 
         <div className="flex justify-between items-center">
-          <span className="text-sm text-gray-600">Previous Close</span>
+          <span className="text-sm" style={{ color: 'var(--color-text-muted)' }}>Previous Close</span>
           <span className="font-mono text-sm">${previousClose?.toFixed(2)}</span>
         </div>
 
-        <div className={`flex justify-between items-center pt-2 border-t ${isPositive ? 'text-success' : 'text-warning'}`}>
+        <div className={`flex justify-between items-center pt-2 border-t ${isPositive ? 'text-success' : 'text-warning'}`} style={{ borderColor: 'var(--color-border)' }}>
           <span className="text-sm font-medium">Change</span>
           <div className="text-right">
             <div className="font-mono font-semibold">

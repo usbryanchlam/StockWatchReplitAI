@@ -38,7 +38,7 @@ const Watchlist = () => {
   if (watchlist.length === 0) {
     return (
       <div className="card text-center py-12">
-        <p className="text-gray-500">Your watchlist is empty. Search for stocks to add them.</p>
+        <p style={{ color: 'var(--color-text-muted)' }}>Your watchlist is empty. Search for stocks to add them.</p>
       </div>
     );
   }

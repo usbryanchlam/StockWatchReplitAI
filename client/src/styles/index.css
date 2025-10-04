@@ -1,12 +1,15 @@
 @import "tailwindcss";
 
 @theme {
-  --color-primary: hsl(165.65, 26.44%, 65.88%);
-  --color-secondary: hsl(0, 0%, 8.24%);
-  --color-background: hsl(70.91, 21.57%, 90%);
-  --color-accent: hsl(292.13, 48.03%, 75.1%);
-  --color-success: hsl(147.1429, 78.5047%, 41.9608%);
-  --color-warning: hsl(341.4894, 75.2000%, 50.9804%);
+  --color-primary: hsl(165, 30%, 75%);
+  --color-secondary: hsl(0, 0%, 95%);
+  --color-background: hsl(210, 11%, 12%);
+  --color-card: hsl(210, 10%, 16%);
+  --color-accent: hsl(292, 45%, 70%);
+  --color-success: hsl(147, 70%, 50%);
+  --color-warning: hsl(341, 75%, 55%);
+  --color-border: hsl(210, 10%, 25%);
+  --color-text-muted: hsl(0, 0%, 65%);
   
   --font-family-sans: 'Inter', sans-serif;
   --font-family-mono: 'IBM Plex Mono', monospace;
@@ -57,21 +60,25 @@ body {
 }
 
 .card {
-  background-color: white;
+  background-color: var(--color-card);
   border-radius: var(--radius-card);
-  box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1);
+  box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.3), 0 2px 4px -2px rgb(0 0 0 / 0.3);
   padding: 1.5rem;
+  border: 1px solid var(--color-border);
 }
 
 .input {
   width: 100%;
   padding: 0.5rem 1rem;
-  border: 1px solid #d1d5db;
+  border: 1px solid var(--color-border);
   border-radius: 0.5rem;
+  background-color: var(--color-background);
+  color: var(--color-secondary);
 }
 
 .input:focus {
   outline: none;
   ring: 2px;
   ring-color: var(--color-primary);
+  border-color: var(--color-primary);
 }

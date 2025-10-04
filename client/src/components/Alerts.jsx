@@ -45,12 +45,12 @@ const Alerts = () => {
 
       {alerts.length === 0 ? (
         <div className="card text-center py-12">
-          <p className="text-gray-500">No active alerts. Create one to get notified when stocks hit your target price.</p>
+          <p style={{ color: 'var(--color-text-muted)' }}>No active alerts. Create one to get notified when stocks hit your target price.</p>
         </div>
       ) : (
         <div className="card">
           <h3 className="font-serif text-xl font-semibold mb-4">Active Alerts</h3>
-          <div className="divide-y">
+          <div className="divide-y" style={{ borderColor: 'var(--color-border)' }}>
             {alerts.map((alert) => (
               <div key={alert.id} className="py-4 flex justify-between items-center">
                 <div>
@@ -62,13 +62,13 @@ const Alerts = () => {
                       {alert.condition === 'above' ? '≥' : '≤'} ${alert.target_price.toFixed(2)}
                     </span>
                   </div>
-                  <p className="text-sm text-gray-500 mt-1">
+                  <p className="text-sm mt-1" style={{ color: 'var(--color-text-muted)' }}>
                     Alert when price goes {alert.condition} ${alert.target_price.toFixed(2)}
                   </p>
                 </div>
                 <button
                   onClick={() => handleDelete(alert.id)}
-                  className="text-warning hover:text-red-700"
+                  className="text-warning hover:opacity-80"
                 >
                   Delete
                 </button>

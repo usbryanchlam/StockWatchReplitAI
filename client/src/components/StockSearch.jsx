@@ -1,27 +1,35 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { stocksAPI, watchlistAPI } from '../services/api';
 
 const StockSearch = ({ onStockAdded }) => {
   const [query, setQuery] = useState('');
   const [results, setResults] = useState([]);
   const [loading, setLoading] = useState(false);
-  const [selectedStock, setSelectedStock] = useState(null);
 
-  const handleSearch = async (e) => {
-    e.preventDefault();
-    if (!query.trim()) return;
+  useEffect(() => {
+    const trimmedQuery = query.trim();
+    
+    if (trimmedQuery.length < 3) {
+      setResults([]);
+      setLoading(false);
+      return;
+    }
 
     setLoading(true);
-    try {
-      const response = await stocksAPI.search(query);
-      setResults(response.data.results || []);
-    } catch (error) {
-      console.error('Search error:', error);
-      alert('Failed to search stocks');
-    } finally {
-      setLoading(false);
-    }
-  };
+    const timeoutId = setTimeout(async () => {
+      try {
+        const response = await stocksAPI.search(trimmedQuery);
+        setResults(response.data.results || []);
+      } catch (error) {
+        console.error('Search error:', error);
+        setResults([]);
+      } finally {
+        setLoading(false);
+      }
+    }, 500);
+
+    return () => clearTimeout(timeoutId);
+  }, [query]);
 
   const handleAddToWatchlist = async (symbol, description) => {
     try {
@@ -42,18 +50,20 @@ const StockSearch = ({ onStockAdded }) => {
     <div className="card">
       <h3 className="font-serif text-xl font-semibold mb-4">Search Stocks</h3>
       
-      <form onSubmit={handleSearch} className="flex gap-2">
+      <div className="relative">
         <input
           type="text"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder="Enter stock symbol or company name..."
-          className="input flex-1"
+          placeholder="Type at least 3 characters to search..."
+          className="input"
         />
-        <button type="submit" className="btn btn-primary" disabled={loading}>
-          {loading ? 'Searching...' : 'Search'}
-        </button>
-      </form>
+        {loading && (
+          <div className="absolute right-3 top-1/2 transform -translate-y-1/2">
+            <div className="animate-spin h-5 w-5 border-2 border-primary border-t-transparent rounded-full"></div>
+          </div>
+        )}
+      </div>
 
       {results.length > 0 && (
         <div className="mt-4 border rounded-lg divide-y" style={{ borderColor: 'var(--color-border)' }}>

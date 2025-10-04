@@ -12,18 +12,23 @@ A comprehensive stock tracking web application with React frontend and Flask bac
 - **Database**: PostgreSQL (development)
 
 ## Key Features
-1. Google OAuth2 authentication with secure JWT-based API access
-2. Stock search and watchlist management with real-time price data
-3. Price alert system with email notifications
-4. Responsive dashboard with key stock metrics
+1. Google OAuth2 authentication with secure JWT-based API access and profile picture display
+2. Auto-search functionality - type 3+ characters and results appear instantly (no search button needed)
+3. Stock search and watchlist management with real-time price data
+4. Price alert system with email notifications
+5. Responsive dashboard with key stock metrics
+6. Modern dark mode UI with sage green accents
 
-## Design System
-- **Primary Color**: hsl(165.65, 26.44%, 65.88%) - Sage Green
-- **Secondary Color**: hsl(0, 0%, 8.24%) - Charcoal
-- **Background**: hsl(70.91, 21.57%, 90%) - Warm White
-- **Accent**: hsl(292.13, 48.03%, 75.1%) - Lavender
-- **Success**: hsl(147.1429, 78.5047%, 41.9608%) - Green
-- **Warning**: hsl(341.4894, 75.2000%, 50.9804%) - Coral
+## Design System (Dark Mode)
+- **Primary Color**: hsl(165, 30%, 75%) - Lighter Sage Green (for dark mode contrast)
+- **Secondary Color**: hsl(0, 0%, 95%) - Soft White
+- **Background**: hsl(210, 11%, 12%) - Deep Charcoal
+- **Card Background**: hsl(210, 10%, 16%) - Darker Slate
+- **Accent**: hsl(292, 45%, 70%) - Soft Lavender
+- **Success**: hsl(147, 70%, 50%) - Bright Green
+- **Warning**: hsl(341, 75%, 55%) - Coral
+- **Border**: hsl(210, 10%, 25%) - Subtle Dark Border
+- **Text Muted**: hsl(0, 0%, 65%) - Light Gray
 - **Typography**: Inter (body), IBM Plex Mono (data/numbers), Source Serif Pro (headings)
 - **Border Radius**: 0.875rem
 - **Spacing**: 0.25rem increments
@@ -76,3 +81,6 @@ A comprehensive stock tracking web application with React frontend and Flask bac
 - 2025-10-03: Fixed JWT authentication (user ID must be string in token, convert to int when retrieving)
 - 2025-10-03: Implemented real-time watchlist updates using callback pattern from Dashboard to StockSearch
 - 2025-10-03: Application fully functional with working authentication and real-time data updates
+- 2025-10-04: Converted entire UI to dark mode with sage green accents and improved contrast
+- 2025-10-04: Added Google profile picture avatar display in header (left of email address)
+- 2025-10-04: Implemented auto-search with debouncing - search triggers automatically after typing 3+ characters (no button required)

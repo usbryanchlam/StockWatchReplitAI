@@ -9,7 +9,7 @@ const StockSearch = ({ onStockAdded }) => {
   useEffect(() => {
     const trimmedQuery = query.trim();
     
-    if (trimmedQuery.length < 3) {
+    if (trimmedQuery.length < 2) {
       setResults([]);
       setLoading(false);
       return;
@@ -54,9 +54,10 @@ const StockSearch = ({ onStockAdded }) => {
         <input
           type="text"
           value={query}
-          onChange={(e) => setQuery(e.target.value)}
-          placeholder="Type at least 3 characters to search..."
+          onChange={(e) => setQuery(e.target.value.toUpperCase())}
+          placeholder="Type at least 2 characters to search..."
           className="input"
+          style={{ textTransform: 'uppercase' }}
         />
         {loading && (
           <div className="absolute right-3 top-1/2 transform -translate-y-1/2">

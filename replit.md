@@ -83,4 +83,7 @@ A comprehensive stock tracking web application with React frontend and Flask bac
 - 2025-10-03: Application fully functional with working authentication and real-time data updates
 - 2025-10-04: Converted entire UI to dark mode with sage green accents and improved contrast
 - 2025-10-04: Added Google profile picture avatar display in header (left of email address)
-- 2025-10-04: Implemented auto-search with debouncing - search triggers automatically after typing 3+ characters (no button required)
+- 2025-10-04: Implemented auto-search with debouncing - search triggers automatically after typing 2+ characters (no button required)
+- 2025-10-04: Created reusable useStockSearch hook and StockSymbolInput component for better UX
+- 2025-10-04: Added "Set Alert" button to watchlist stock cards for one-click alert creation
+- 2025-10-04: Enhanced Create Alert form with smart stock symbol input showing watchlist suggestions and search autocomplete

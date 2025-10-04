@@ -12,6 +12,9 @@ const StockSymbolInput = ({ value, onChange, placeholder = "Select or search sto
 
   useEffect(() => {
     setQuery(value || '');
+    if (!value) {
+      setShowDropdown(false);
+    }
   }, [value]);
 
   useEffect(() => {
@@ -89,7 +92,7 @@ const StockSymbolInput = ({ value, onChange, placeholder = "Select or search sto
           className="absolute z-10 w-full mt-1 border rounded-lg divide-y overflow-hidden shadow-lg"
           style={{
             borderColor: 'var(--color-border)',
-            backgroundColor: 'var(--color-card-bg)',
+            backgroundColor: 'hsl(210, 10%, 16%)',
             maxHeight: '300px',
             overflowY: 'auto'
           }}

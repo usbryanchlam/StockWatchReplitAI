@@ -17,7 +17,16 @@ const Header = () => {
         <h1 className="font-serif text-2xl font-bold text-secondary">Stock Tracker</h1>
         
         <div className="flex items-center space-x-4">
-          <span style={{ color: 'var(--color-text-muted)' }}>{user?.email}</span>
+          <div className="flex items-center space-x-3">
+            {user?.profile_picture && (
+              <img 
+                src={user.profile_picture} 
+                alt={user.name || 'Profile'} 
+                className="w-8 h-8 rounded-full"
+              />
+            )}
+            <span style={{ color: 'var(--color-text-muted)' }}>{user?.email}</span>
+          </div>
           <button onClick={handleLogout} className="btn btn-outline">
             Logout
           </button>

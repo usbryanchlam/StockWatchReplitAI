@@ -10,6 +10,7 @@ class User(db.Model):
     email = db.Column(db.String(255), unique=True, nullable=False)
     name = db.Column(db.String(255))
     google_id = db.Column(db.String(255), unique=True)
+    profile_picture = db.Column(db.String(500))
     created_at = db.Column(db.DateTime, default=datetime.utcnow)
     
     watchlist = db.relationship('Watchlist', backref='user', lazy=True, cascade='all, delete-orphan')

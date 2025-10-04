@@ -84,11 +84,15 @@ def google_callback():
         email = userinfo["email"]
         name = userinfo.get("name", "")
         google_id = userinfo["sub"]
+        profile_picture = userinfo.get("picture", "")
         
         user = User.query.filter_by(email=email).first()
         if not user:
-            user = User(email=email, name=name, google_id=google_id)
+            user = User(email=email, name=name, google_id=google_id, profile_picture=profile_picture)
             db.session.add(user)
+            db.session.commit()
+        else:
+            user.profile_picture = profile_picture
             db.session.commit()
         
         access_token = create_access_token(identity=str(user.id))
@@ -98,7 +102,8 @@ def google_callback():
             'user': {
                 'id': user.id,
                 'email': user.email,
-                'name': user.name
+                'name': user.name,
+                'profile_picture': user.profile_picture
             }
         })
     except Exception as e:
@@ -116,5 +121,6 @@ def get_current_user():
     return jsonify({
         'id': user.id,
         'email': user.email,
-        'name': user.name
+        'name': user.name,
+        'profile_picture': user.profile_picture
     })

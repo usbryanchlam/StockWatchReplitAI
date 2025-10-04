@@ -1,11 +1,18 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { alertsAPI } from '../services/api';
+import StockSymbolInput from './StockSymbolInput';
 
-const CreateAlertForm = ({ onAlertCreated }) => {
-  const [symbol, setSymbol] = useState('');
+const CreateAlertForm = ({ onAlertCreated, initialSymbol = '' }) => {
+  const [symbol, setSymbol] = useState(initialSymbol);
   const [targetPrice, setTargetPrice] = useState('');
   const [condition, setCondition] = useState('above');
   const [loading, setLoading] = useState(false);
+
+  useEffect(() => {
+    if (initialSymbol) {
+      setSymbol(initialSymbol);
+    }
+  }, [initialSymbol]);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -38,12 +45,10 @@ const CreateAlertForm = ({ onAlertCreated }) => {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <div>
             <label className="block text-sm font-medium mb-1" style={{ color: 'var(--color-text-muted)' }}>Stock Symbol</label>
-            <input
-              type="text"
+            <StockSymbolInput
               value={symbol}
-              onChange={(e) => setSymbol(e.target.value)}
-              placeholder="AAPL"
-              className="input"
+              onChange={setSymbol}
+              placeholder="Select from watchlist or search..."
             />
           </div>
 

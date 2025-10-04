@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { watchlistAPI } from '../services/api';
 import StockCard from './StockCard';
 
-const Watchlist = () => {
+const Watchlist = ({ onSetAlert }) => {
   const [watchlist, setWatchlist] = useState([]);
   const [loading, setLoading] = useState(true);
 
@@ -50,6 +50,7 @@ const Watchlist = () => {
           key={item.id}
           item={item}
           onRemove={() => handleRemove(item.id)}
+          onSetAlert={onSetAlert}
         />
       ))}
     </div>

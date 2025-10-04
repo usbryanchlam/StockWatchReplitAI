@@ -10,9 +10,15 @@ const Dashboard = () => {
   const { user } = useAuth();
   const [activeTab, setActiveTab] = useState('watchlist');
   const [refreshTrigger, setRefreshTrigger] = useState(0);
+  const [selectedSymbol, setSelectedSymbol] = useState('');
 
   const handleStockAdded = () => {
     setRefreshTrigger(prev => prev + 1);
+  };
+
+  const handleSetAlert = (symbol) => {
+    setSelectedSymbol(symbol);
+    setActiveTab('alerts');
   };
 
   return (
@@ -57,7 +63,11 @@ const Dashboard = () => {
             </div>
           </div>
 
-          {activeTab === 'watchlist' ? <Watchlist key={refreshTrigger} /> : <Alerts />}
+          {activeTab === 'watchlist' ? (
+            <Watchlist key={refreshTrigger} onSetAlert={handleSetAlert} />
+          ) : (
+            <Alerts initialSymbol={selectedSymbol} />
+          )}
         </div>
       </main>
     </div>

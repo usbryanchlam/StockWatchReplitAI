@@ -1,6 +1,6 @@
 import React from 'react';
 
-const StockCard = ({ item, onRemove }) => {
+const StockCard = ({ item, onRemove, onSetAlert }) => {
   const { symbol, company_name, quote } = item;
 
   if (!quote) {
@@ -61,6 +61,15 @@ const StockCard = ({ item, onRemove }) => {
           </div>
         </div>
       </div>
+
+      {onSetAlert && (
+        <button
+          onClick={() => onSetAlert(symbol)}
+          className="btn btn-outline w-full mt-4 text-sm"
+        >
+          Set Alert
+        </button>
+      )}
     </div>
   );
 };

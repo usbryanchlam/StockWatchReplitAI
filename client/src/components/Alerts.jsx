@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { alertsAPI } from '../services/api';
 import CreateAlertForm from './CreateAlertForm';
 
-const Alerts = () => {
+const Alerts = ({ initialSymbol = '' }) => {
   const [alerts, setAlerts] = useState([]);
   const [loading, setLoading] = useState(true);
 
@@ -41,7 +41,7 @@ const Alerts = () => {
 
   return (
     <div className="space-y-6">
-      <CreateAlertForm onAlertCreated={handleAlertCreated} />
+      <CreateAlertForm onAlertCreated={handleAlertCreated} initialSymbol={initialSymbol} />
 
       {alerts.length === 0 ? (
         <div className="card text-center py-12">

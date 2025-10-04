@@ -87,3 +87,4 @@ A comprehensive stock tracking web application with React frontend and Flask bac
 - 2025-10-04: Created reusable useStockSearch hook and StockSymbolInput component for better UX
 - 2025-10-04: Added "Set Alert" button to watchlist stock cards for one-click alert creation
 - 2025-10-04: Enhanced Create Alert form with smart stock symbol input showing watchlist suggestions and search autocomplete
+- 2025-10-04: Updated "Sign in with Google" button to follow Google's official branding guidelines with proper logo, colors, and styling

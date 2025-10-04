@@ -13,11 +13,11 @@ const Header = () => {
 
   return (
     <header className="bg-card shadow-lg border-b" style={{ borderColor: 'var(--color-border)' }}>
-      <div className="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
-        <h1 className="font-serif text-2xl font-bold text-secondary">Stock Tracker</h1>
+      <div className="max-w-7xl mx-auto px-4 py-3 sm:py-4 flex justify-between items-center">
+        <h1 className="font-serif text-xl sm:text-2xl font-bold text-secondary">Stock Tracker</h1>
         
-        <div className="flex items-center space-x-4">
-          <div className="flex items-center space-x-3">
+        <div className="flex items-center gap-2 sm:gap-4">
+          <div className="flex items-center gap-2 sm:gap-3">
             {user?.profile_picture && (
               <img 
                 src={user.profile_picture} 
@@ -25,9 +25,9 @@ const Header = () => {
                 className="w-8 h-8 rounded-full"
               />
             )}
-            <span style={{ color: 'var(--color-text-muted)' }}>{user?.email}</span>
+            <span className="hidden md:inline text-sm sm:text-base" style={{ color: 'var(--color-text-muted)' }}>{user?.email}</span>
           </div>
-          <button onClick={handleLogout} className="btn btn-outline">
+          <button onClick={handleLogout} className="btn btn-outline text-sm sm:text-base px-3 sm:px-4 py-1.5 sm:py-2">
             Logout
           </button>
         </div>
